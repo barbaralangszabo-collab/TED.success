@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Success is a Continuous Journey — Gap Fill Practice</title>
+<style>
+  body{font-family:Inter,system-ui,-apple-system,Roboto,Arial;margin:0;background:#f3f4f6;padding:24px;display:flex;justify-content:center}
+  .container{max-width:900px;width:100%;background:white;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,0.08);overflow:hidden}
+  header{background:linear-gradient(90deg,#2563eb,#1e40af);color:white;padding:20px;display:flex;align-items:center;gap:16px}
+  header img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.3)}
+  header h1{margin:0;font-size:22px}
+  header p{margin:4px 0 0;font-size:14px;opacity:0.9}
+  main{padding:20px}
+  h2{margin-top:0;font-size:18px;color:#111827}
+  p{font-size:16px;line-height:1.6;color:#1f2937}
+  input[type=text]{border:1px solid #cbd5e1;border-radius:6px;padding:4px 8px;font-size:15px;width:120px;margin:0 4px;background:#eef2ff}
+  .controls{margin-top:20px;display:flex;gap:10px}
+  button{background:#2563eb;color:white;border:none;padding:8px 14px;border-radius:8px;font-size:15px;cursor:pointer}
+  button.ghost{background:transparent;color:#2563eb;border:1px solid rgba(37,99,235,0.3)}
+  .feedback{margin-top:16px;font-size:15px}
+  .correct{color:green}
+  .wrong{color:#d32f2f}
+  footer{text-align:right;margin-top:14px;font-size:13px;color:#6b7280}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Richard_St._John_TED.jpg" alt="Richard St. John photo">
+    <div>
+      <h1>Success is a Continuous Journey</h1>
+      <p>Interactive Gap-Filling Practice based on Richard St. John’s TED Talk</p>
+    </div>
+  </header>
+  <main>
+    <h2>Fill in the Missing Words</h2>
+    <p>
+      Richard St. John learned that <input type="text" data-answer="success"> is not a one-way street. After becoming <input type="text" data-answer="successful">, he stopped working hard and fell into <input type="text" data-answer="complacency">. He realized that to stay <input type="text" data-answer="successful">, you must continue to <input type="text" data-answer="work">, <input type="text" data-answer="focus">, and <input type="text" data-answer="improve">. Success is a <input type="text" data-answer="continuous"> <input type="text" data-answer="journey"> that requires <input type="text" data-answer="passion"> and the ability to <input type="text" data-answer="persist"> even when it’s difficult.
+    </p>
+
+    <div class="controls">
+      <button id="checkBtn">Check Answers</button>
+      <button class="ghost" id="resetBtn">Reset</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <footer>Inspired by the TED Talk “Success is a Continuous Journey” — Richard St. John</footer>
+  </main>
+</div>
+
+<script>
+const checkBtn=document.getElementById('checkBtn');
+const resetBtn=document.getElementById('resetBtn');
+const inputs=[...document.querySelectorAll('input[data-answer]')];
+const feedback=document.getElementById('feedback');
+checkBtn.addEventListener('click',()=>{
+  let correct=0,total=inputs.length;
+  inputs.forEach(i=>{
+    const a=i.dataset.answer.toLowerCase().trim();
+    const v=i.value.toLowerCase().trim();
+    if(a===v){i.style.background='#dcfce7';correct++;}else{i.style.background='#fee2e2';}
+  });
+  feedback.textContent=`You got ${correct} out of ${total} correct.`;
+  feedback.className='feedback '+(correct===total?'correct':'wrong');
+});
+resetBtn.addEventListener('click',()=>{
+  inputs.forEach(i=>{i.value='';i.style.background='#eef2ff';});
+  feedback.textContent='';
+});
+</script>
+</body>
+</html>
